@@ -184,11 +184,15 @@ export const styleObjectForEach = (
     }
     let value: string
     if (typeof v === 'number') {
-      value = !key.match(
-        /^(?:a|border-im|column(?:-c|s)|flex(?:$|-[^b])|grid-(?!.*gap)(?:ar|[^a])|font-w|li|or|sca|st|ta|wido|z)|ty$/
-      )
-        ? `${v}px`
-        : `${v}`
+      value =
+        key.startsWith('--') || // a CSS variable. its value is opaque, so never add a unit
+        key
+          .replace(/^-?(?:webkit|moz|ms)-/, '') // a vendor-prefixed property is unitless when the unprefixed one is
+          .match(
+            /^(?:a|border-im|column(?:-c|s)|flex(?:$|-[^b])|grid-(?!.*gap)(?:ar|[^a])|font-w|li|or|sca|st|ta|wido|z)|ty$/
+          )
+          ? `${v}`
+          : `${v}px`
     } else if (typeof v === 'string') {
       if (hasUnsafeStyleValue(v)) {
         continue

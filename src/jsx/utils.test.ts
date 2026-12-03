@@ -171,6 +171,13 @@ describe('styleObjectForEach', () => {
       ${'strokeMiterlimit'}
       ${'strokeOpacity'}
       ${'strokeWidth'}
+      ${'WebkitLineClamp'}
+      ${'WebkitFlexGrow'}
+      ${'WebkitColumnCount'}
+      ${'WebkitOrder'}
+      ${'MozTabSize'}
+      ${'msFlexPositive'}
+      ${'msGridRow'}
     `('$property', ({ property }) => {
       const fn = vi.fn()
       styleObjectForEach({ [property]: 1 }, fn)
@@ -178,6 +185,19 @@ describe('styleObjectForEach', () => {
         property.replace(/[A-Z]/g, (m: string) => `-${m.toLowerCase()}`),
         '1'
       )
+    })
+  })
+
+  describe('Should output the number as it is, when a number type is passed to a CSS variable', () => {
+    test.each`
+      property
+      ${'--columns'}
+      ${'--myVar'}
+      ${'--font-size'}
+    `('$property', ({ property }) => {
+      const fn = vi.fn()
+      styleObjectForEach({ [property]: 3 }, fn)
+      expect(fn).toBeCalledWith(property, '3')
     })
   })
   describe('Should output with px suffix, when a number type is passed', () => {
@@ -208,6 +228,12 @@ describe('styleObjectForEach', () => {
       ${'gridGap'}
       ${'gridRowGap'}
       ${'gridColumnGap'}
+      ${'WebkitBorderRadius'}
+      ${'WebkitColumnGap'}
+      ${'WebkitTextStrokeWidth'}
+      ${'WebkitMaskSize'}
+      ${'WebkitFlexBasis'}
+      ${'MozOutlineRadius'}
     `('$property', ({ property }) => {
       const fn = vi.fn()
       styleObjectForEach({ [property]: 1 }, fn)

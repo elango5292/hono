@@ -625,7 +625,28 @@ describe('render to string', () => {
     })
     it('should render variable without any name conversion', () => {
       const template = <h1 style={{ '--myVar': 1 }}>Hello</h1>
-      expect(template.toString()).toBe('<h1 style="--myVar:1px">Hello</h1>')
+      expect(template.toString()).toBe('<h1 style="--myVar:1">Hello</h1>')
+    })
+    it('should render a number for a CSS variable without a unit', () => {
+      const template = <div style={{ '--columns': 3, '--index': 0.5 }}>x</div>
+      expect(template.toString()).toBe('<div style="--columns:3;--index:0.5">x</div>')
+    })
+    it('should render a number for a vendor-prefixed unitless property without a unit', () => {
+      const template = (
+        <div
+          style={{
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}
+        >
+          x
+        </div>
+      )
+      expect(template.toString()).toBe(
+        '<div style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">x</div>'
+      )
     })
 
     describe('CSS injection prevention', () => {

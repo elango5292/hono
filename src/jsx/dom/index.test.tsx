@@ -486,6 +486,12 @@ describe('DOM', () => {
       expect(root.innerHTML).toBe('<div style="--myVar-2: 20px;"></div>')
     })
 
+    it('style with CSS variables - number', () => {
+      const App = () => <div style={{ '--columns': 3 }} />
+      render(<App />, root)
+      expect(root.innerHTML).toBe('<div style="--columns: 3;"></div>')
+    })
+
     it('style with string', async () => {
       const App = () => {
         const [style, setStyle] = useState<{ fontSize?: string; color?: string }>({
